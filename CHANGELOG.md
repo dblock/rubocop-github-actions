@@ -12,4 +12,5 @@
 - [#10](https://github.com/dblock/rubocop-github-actions/pull/10): Add the `DeprecatedCommands`, `ScriptInjection`, and `IfExpression` cops - [@dblock](https://github.com/dblock).
 - [#11](https://github.com/dblock/rubocop-github-actions/pull/11): Add the `UnknownKeys`, `JobNeeds`, and `DuplicateIds` cops - [@dblock](https://github.com/dblock).
 - [#12](https://github.com/dblock/rubocop-github-actions/pull/12): Add the `InvalidPermissions`, `UnknownEvents`, `InvalidCron`, `StepKind`, and `EmptyMatrix` cops - [@dblock](https://github.com/dblock).
+- [#13](https://github.com/dblock/rubocop-github-actions/pull/13): Add the opt-in `RunnerLabels` and `OutdatedActions` cops - [@dblock](https://github.com/dblock).
 - Your contribution here.
