@@ -75,6 +75,10 @@ GitHubActions/RubyVersionQuoted:
   Description: Quote Ruby versions, because YAML reads 3.10 as a number.
   Enabled: true
   VersionAdded: '0.1'
+  EnforcedStyle: float
+  SupportedStyles:
+    - float
+    - all
   Keys:
     - ruby
     - ruby-version
