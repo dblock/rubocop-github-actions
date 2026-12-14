@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (Next)
+
+- Your contribution here.
+
 ## 0.1.0 (2026/12/14)
 
 - [#2](https://github.com/dblock/rubocop-github-actions/pull/2): Add the plugin, workflow file loading, and the `ExplicitPermissions`, `JobTimeout`, and `Concurrency` cops - [@dblock](https://github.com/dblock).
