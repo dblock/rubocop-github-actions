@@ -30,4 +30,4 @@ Keep specs in `spec/` next to the code they cover, with fixture workflows under 
 - Add a changelog entry for features, improvements, and fixes, using the actual pull request number, and keep `- Your contribution here.` last.
 - After a pull request merges, fetch with pruning and delete its local branch and any worktree.
 
-See [RELEASING.md](RELEASING.md) for releases.
+The `master` ruleset blocks force pushes and deletion and has no pull request requirement, because the release workflow pushes directly. Every writer can push directly, but ordinary development still goes through pull requests. See [RELEASING.md](RELEASING.md) for releases.

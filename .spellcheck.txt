@@ -2,7 +2,6 @@ actionlint
 autocorrection
 booleans
 Changelog
-changelog
 CLI
 dblock
 Dependabot
@@ -11,7 +10,6 @@ gemspec
 github
 GitHubActions
 Invariants
-invariants
 jactionlint
 JobTimeout
 linters
@@ -22,15 +20,16 @@ NameCapitalization
 namespace
 PinnedActions
 PreferCancelInProgress
+Rakefile
 README
 rebase
 RequireRunStepShell
 RuboCop
-rubocop
 RubyBundleExec
 RubyBundlerCache
 RubyGems
 RubyVersionQuoted
+ruleset
 SHA
 SHAs
 subprocess

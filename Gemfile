@@ -14,5 +14,6 @@ gem 'rubocop-prose', require: false
 gem 'rubocop-rake', require: false
 gem 'rubocop-rspec', require: false
 gem 'rubocop-spellcheck', require: false
+gem 'ruby-gem-release', '~> 0.9', require: false
 gem 'simplecov', require: false
 gem 'simplecov-lcov', require: false

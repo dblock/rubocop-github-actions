@@ -34,4 +34,6 @@ Run `bundle exec rake` (specs and RuboCop) and `bundle exec rake build` before e
 - Verify current releases of dependencies and GitHub Actions instead of copying versions. Pin actions to commit SHAs with a version comment.
 - CI uses separate `test.yml`, `lint.yml`, and `package.yml` workflows with one `matrix.entry` array of inline mappings, least-privilege permissions, and Coveralls reporting.
 - Add changelog entries for features, improvements, and fixes, and keep documentation current with behavior.
-- Publishing, tags, releases, and trusted-publisher setup each need explicit authorization. Never commit secrets.
+- Publishing, tags, releases, the `release` environment, and trusted-publisher setup each need explicit authorization. Never commit secrets, and never dispatch `release.yml` without authorization, even as a dry run. See [RELEASING.md](RELEASING.md).
+- Releases use `ruby-gem-release` and a manually dispatched `release.yml` that pushes release commits and tags directly to `master`. The `master` ruleset blocks force pushes and deletion with no bypass actors and has no pull request requirement, so every writer can push directly. Ordinary development still goes through pull requests.
+- Keep the local `release` Rake tasks disabled in the Rakefile, so nobody can publish around the workflow.
