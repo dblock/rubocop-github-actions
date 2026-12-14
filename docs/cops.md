@@ -1,6 +1,6 @@
 # Cops
 
-All cops are in the `GitHubActions` department. They inspect workflows only, which are YAML files with a `jobs` mapping. Sixteen are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, assume a project setup that not every repository has, or depend on data that ages, so they are opt in. To enable or disable cops and set their options, see [Configuration](configuration.md).
+All cops are in the `GitHubActions` department. They inspect workflows only, which are YAML files with a `jobs` mapping. Fifteen are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, assume a project setup that not every repository has, or depend on data that ages, so they are opt in. To enable or disable cops and set their options, see [Configuration](configuration.md).
 
 - Security and safety: `ExplicitPermissions`, `PinnedActions`, `ScriptInjection`, `DeprecatedCommands`, and `IfExpression`.
 - Workflow structure: `UnknownKeys`, `UnknownEvents`, `InvalidPermissions`, `InvalidCron`, `StepKind`, `EmptyMatrix`, `JobNeeds`, and `DuplicateIds`.
@@ -29,7 +29,7 @@ jobs:
 
 ## GitHubActions/JobTimeout
 
-Enabled by default. Requires `timeout-minutes` on every job, so that a hung job does not run for six hours. Jobs that call a reusable workflow with `uses` are skipped, because GitHub does not allow a timeout on them.
+Disabled by default, because a timeout on every job is a chore that not every project wants. Requires `timeout-minutes` on every job, so that a hung job does not run for six hours. Jobs that call a reusable workflow with `uses` are skipped, because GitHub does not allow a timeout on them.
 
 ```yaml
 # bad

@@ -4,7 +4,7 @@
 
 ## Status
 
-Implemented: the plugin and workflow loading, and the twenty-five cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `JobTimeout`, `Concurrency`, `PinnedActions`, `RubyVersionQuoted`, `DeprecatedCommands`, `ScriptInjection`, `IfExpression`, `UnknownKeys`, `JobNeeds`, `DuplicateIds`, `InvalidPermissions`, `UnknownEvents`, `InvalidCron`, `StepKind`, and `EmptyMatrix` are enabled by default, and the others are opt in. They are `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PreferCancelInProgress`, `RequireRunStepShell`, `RubyBundlerCache`, `RubyBundleExec`, `RunnerLabels`, and `OutdatedActions`.
+Implemented: the plugin and workflow loading, and the twenty-five cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `Concurrency`, `PinnedActions`, `RubyVersionQuoted`, `DeprecatedCommands`, `ScriptInjection`, `IfExpression`, `UnknownKeys`, `JobNeeds`, `DuplicateIds`, `InvalidPermissions`, `UnknownEvents`, `InvalidCron`, `StepKind`, and `EmptyMatrix` are enabled by default, and the others are opt in. They are `JobTimeout`, `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PreferCancelInProgress`, `RequireRunStepShell`, `RubyBundlerCache`, `RubyBundleExec`, `RunnerLabels`, and `OutdatedActions`.
 
 ## Cop Conventions
 
