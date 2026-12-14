@@ -13,7 +13,10 @@ module WorkflowHelpers
     settings = DEFAULT_CONFIG.fetch(cop_class.cop_name, {}).merge('Enabled' => true).merge(options)
     config = RuboCop::Config.new({ cop_class.cop_name => settings }, '.rubocop.yml')
     cop = cop_class.new(config)
-    RuboCop::Cop::Commissioner.new([cop]).investigate(processed_workflow(yaml, path: path)).offenses
+    source = processed_workflow(yaml, path: path)
+    source.config = config
+    source.registry = RuboCop::Cop::Registry.global
+    RuboCop::Cop::Commissioner.new([cop]).investigate(source).offenses
   end
 end
 

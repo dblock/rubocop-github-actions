@@ -4,21 +4,15 @@
 
 ## Status
 
-Implemented: the plugin and workflow loading, and the nine cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `JobTimeout`, and `Concurrency` are enabled by default, and `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, and `RequireRunStepShell` are opt in. The Ruby recommendations below are agreed but not implemented.
+Implemented: the plugin and workflow loading, and the twelve cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `JobTimeout`, and `Concurrency` are enabled by default, and the others are opt in. They are `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, `RequireRunStepShell`, and the Ruby recommendations `RubyVersionQuoted`, `RubyBundlerCache`, and `RubyBundleExec`.
 
 ## Cop Conventions
 
 All cops live in a flat `GitHubActions` department, as `GitHubActions/<Name>`, and report offenses on the exact YAML key or value. There is no autocorrection, because each rule needs a human decision. Cops that encode a house style are disabled by default. Cop options are documented next to each cop, and word lists use quoted strings, because YAML reads `on` and `no` as booleans.
 
-## Planned Cops
+## Later Candidates
 
-Ruby recommendations, disabled by default:
-
-- `RubyVersionQuoted` requires `ruby-version` values to be strings, because an unquoted `3.10` is a YAML float that becomes `3.1`.
-- `RubyBundlerCache` requires `bundler-cache: true` on `ruby/setup-ruby` instead of a hand-written cache or install step.
-- `RubyBundleExec` requires `bundle exec` for `rspec`, `rubocop`, and `rake` in `run:` steps.
-
-Later candidates are a gemspec cross-check of the Ruby matrix, end-of-life Ruby versions from a configurable list, trusted-publishing checks for release workflows, and Dependabot ecosystem checks.
+A gemspec cross-check of the Ruby matrix, end-of-life Ruby versions from a configurable list, trusted-publishing checks for release workflows, and Dependabot ecosystem checks.
 
 ## Parsing
 

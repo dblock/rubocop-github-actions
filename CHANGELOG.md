@@ -4,4 +4,5 @@
 
 - [#2](https://github.com/dblock/rubocop-github-actions/pull/2): Add the plugin, workflow file loading, and the `ExplicitPermissions`, `JobTimeout`, and `Concurrency` cops - [@dblock](https://github.com/dblock).
 - [#4](https://github.com/dblock/rubocop-github-actions/pull/4): Add the opt-in `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, and `RequireRunStepShell` cops - [@dblock](https://github.com/dblock).
+- [#5](https://github.com/dblock/rubocop-github-actions/pull/5): Add the opt-in `RubyVersionQuoted`, `RubyBundlerCache`, and `RubyBundleExec` cops - [@dblock](https://github.com/dblock).
 - Your contribution here.

@@ -70,3 +70,25 @@ GitHubActions/RequireRunStepShell:
   Description: Choose a shell for run steps.
   Enabled: false
   VersionAdded: '0.1'
+
+GitHubActions/RubyVersionQuoted:
+  Description: Quote Ruby versions, because YAML reads 3.10 as a number.
+  Enabled: false
+  VersionAdded: '0.1'
+  Keys:
+    - ruby
+    - ruby-version
+
+GitHubActions/RubyBundlerCache:
+  Description: Cache gems with bundler-cache on ruby/setup-ruby.
+  Enabled: false
+  VersionAdded: '0.1'
+
+GitHubActions/RubyBundleExec:
+  Description: Run Ruby tools through bundle exec.
+  Enabled: false
+  VersionAdded: '0.1'
+  Commands:
+    - rake
+    - rspec
+    - rubocop

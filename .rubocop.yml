@@ -86,3 +86,12 @@ GitHubActions/PreferCancelInProgress:
 
 GitHubActions/RequireRunStepShell:
   Enabled: true
+
+GitHubActions/RubyVersionQuoted:
+  Enabled: true
+
+GitHubActions/RubyBundlerCache:
+  Enabled: true
+
+GitHubActions/RubyBundleExec:
+  Enabled: true

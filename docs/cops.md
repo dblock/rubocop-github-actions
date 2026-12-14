@@ -157,3 +157,45 @@ defaults:
   run:
     shell: bash
 ```
+
+## GitHubActions/RubyVersionQuoted
+
+Disabled by default. Requires Ruby versions to be quoted, because YAML reads an unquoted `3.10` as the number 3.1 and `4.0` as 4. It checks the values of the keys in `Keys`, `ruby` and `ruby-version` by default, wherever they appear, including matrix entries and lists. Versions such as `3.3.1` and `head` are already strings and are accepted.
+
+```yaml
+# bad
+- uses: ruby/setup-ruby@v1
+  with:
+    ruby-version: 3.10
+
+# good
+- uses: ruby/setup-ruby@v1
+  with:
+    ruby-version: '3.10'
+```
+
+## GitHubActions/RubyBundlerCache
+
+Disabled by default. Requires `ruby/setup-ruby` steps to set `bundler-cache`, which installs gems and caches them, instead of a hand-written cache step or a separate `bundle install`. The offense is reported at the `uses` value, and `bundler-cache: false` is reported too.
+
+```yaml
+# bad
+- uses: ruby/setup-ruby@v1
+
+# good
+- uses: ruby/setup-ruby@v1
+  with:
+    bundler-cache: true
+```
+
+## GitHubActions/RubyBundleExec
+
+Disabled by default. Requires the commands in `Commands`, `rake`, `rspec`, and `rubocop` by default, to run through `bundle exec` in `run` steps, so that they use the gems from the lock file. A command is recognized at the start of a line or after `;`, `&`, `|`, or `(`. One offense is reported for each step, at the `run` value.
+
+```yaml
+# bad
+- run: rake spec
+
+# good
+- run: bundle exec rake spec
+```
