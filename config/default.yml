@@ -123,3 +123,28 @@ GitHubActions/DuplicateIds:
   Description: Do not repeat job ids or step ids.
   Enabled: true
   VersionAdded: '0.1'
+
+GitHubActions/InvalidPermissions:
+  Description: Use permission scopes and values that GitHub has.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/UnknownEvents:
+  Description: Use events that GitHub has.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/InvalidCron:
+  Description: Write valid cron expressions in schedules.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/StepKind:
+  Description: Give every step exactly one of uses and run.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/EmptyMatrix:
+  Description: Do not use a matrix without values.
+  Enabled: true
+  VersionAdded: '0.1'
