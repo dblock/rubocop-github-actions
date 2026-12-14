@@ -4,20 +4,13 @@
 
 ## Status
 
-Implemented: the plugin and workflow loading, and three cops, `ExplicitPermissions`, `JobTimeout`, and `Concurrency`, which are described in [docs/cops.md](docs/cops.md). The cops below under Planned Cops are agreed but not implemented.
+Implemented: the plugin and workflow loading, and the nine cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `JobTimeout`, and `Concurrency` are enabled by default, and `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, and `RequireRunStepShell` are opt in. The Ruby recommendations below are agreed but not implemented.
+
+## Cop Conventions
+
+All cops live in a flat `GitHubActions` department, as `GitHubActions/<Name>`, and report offenses on the exact YAML key or value. There is no autocorrection, because each rule needs a human decision. Cops that encode a house style are disabled by default. Cop options are documented next to each cop, and word lists use quoted strings, because YAML reads `on` and `no` as booleans.
 
 ## Planned Cops
-
-All cops live in a flat `GitHubActions` department, as `GitHubActions/<Name>`, and report offenses on the exact YAML key or value. The first version has no autocorrection, because each rule needs a human decision. The three cops above are enabled by default.
-
-Planned, and disabled by default because they encode a house style:
-
-- `NameCapitalization` checks that workflow, job, and step names use title case, with a configurable list of words to keep as written.
-- `WorkflowFileName` checks that the file name matches the workflow `name:`.
-- `MatrixEntry` requires a single `entry` array of inline mappings, with no `include`, `exclude`, or extra axes.
-- `PinnedActions` requires `uses:` to be pinned to a commit SHA, without network access.
-- `PreferCancelInProgress` checks that `cancel-in-progress` is set for concurrency groups.
-- `RequireRunStepShell` checks that `run:` steps set a shell.
 
 Ruby recommendations, disabled by default:
 

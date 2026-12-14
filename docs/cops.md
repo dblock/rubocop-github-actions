@@ -54,3 +54,106 @@ jobs:
   test:
     runs-on: ubuntu-latest
 ```
+
+## GitHubActions/NameCapitalization
+
+Disabled by default. Checks that workflow, job, and step names use title case. Minor words from `MinorWords` stay lowercase unless they are the first or last word. Words with a capital letter inside, such as `macOS`, and words that start with a digit are accepted. Text inside `${{ }}` expressions is ignored. Words in `IgnoredWords` are accepted as written. Quote words that YAML reads as booleans, such as `'on'` and `'no'`.
+
+```yaml
+# bad
+name: run the tests
+steps:
+  - name: Send coverage To coveralls
+
+# good
+name: Run the Tests
+steps:
+  - name: Send Coverage to Coveralls
+```
+
+```yaml
+GitHubActions/NameCapitalization:
+  Enabled: true
+  IgnoredWords:
+    - npm
+```
+
+## GitHubActions/WorkflowFileName
+
+Disabled by default. Checks that the file is named after the workflow `name:`, in lowercase with dashes, keeping the `.yml` or `.yaml` extension. Workflows without a name, or with an expression in the name, are skipped.
+
+```yaml
+# bad: in .github/workflows/ci.yml
+name: Lint Code
+
+# good: in .github/workflows/lint-code.yml
+name: Lint Code
+```
+
+## GitHubActions/MatrixEntry
+
+Disabled by default. Requires a matrix with a single `entry` array of inline mappings, so every combination is explicit and readable on one line. `include`, `exclude`, and other axes are reported at their key, and an `entry` that is an expression, such as `fromJSON(...)`, is accepted.
+
+```yaml
+# bad
+matrix:
+  ruby: ['3.3', '4.0']
+  include:
+    - ruby: head
+
+# good
+matrix:
+  entry:
+    - { ruby: '3.3' }
+    - { ruby: '4.0' }
+    - { ruby: head }
+```
+
+## GitHubActions/PinnedActions
+
+Disabled by default. Requires `uses` to point at a full 40-character commit SHA, so that a moved tag cannot change what runs. Local actions that start with `./` and `docker://` images are skipped. It does not use the network, and it does not check that the SHA matches the version in the comment. Use `AllowedActions`, a list of patterns that match `owner/repo`, for actions you trust.
+
+```yaml
+# bad
+- uses: actions/checkout@v4
+
+# good
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+```yaml
+GitHubActions/PinnedActions:
+  Enabled: true
+  AllowedActions:
+    - 'actions/*'
+```
+
+## GitHubActions/PreferCancelInProgress
+
+Disabled by default. Requires every `concurrency` group, on the workflow or on a job, to set `cancel-in-progress`, so that the choice is visible. A group written as a plain string is reported too.
+
+```yaml
+# bad
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+# good
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+```
+
+## GitHubActions/RequireRunStepShell
+
+Disabled by default. Requires `run` steps to choose a shell, with `shell` on the step or `defaults.run.shell` on the job or the workflow, instead of the runner's default. The offense is reported at the `run` key.
+
+```yaml
+# bad
+steps:
+  - run: echo ok
+
+# good
+defaults:
+  run:
+    shell: bash
+```

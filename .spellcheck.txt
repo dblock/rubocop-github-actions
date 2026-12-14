@@ -1,5 +1,6 @@
 actionlint
 autocorrection
+booleans
 Changelog
 changelog
 CLI
@@ -15,10 +16,15 @@ jactionlint
 JobTimeout
 linters
 lookups
+MatrixEntry
 md
+NameCapitalization
 namespace
+PinnedActions
+PreferCancelInProgress
 README
 rebase
+RequireRunStepShell
 RuboCop
 rubocop
 RubyGems
@@ -27,5 +33,6 @@ SHAs
 subprocess
 txt
 whitespace
+WorkflowFileName
 worktree
 YAML

@@ -31,6 +31,13 @@ Disable a cop for one place with a comment, as in Ruby: `test: # rubocop:disable
 
 ## Configuration
 
+Three cops are enabled by default. Enable the others one by one:
+
+```yaml
+GitHubActions/PinnedActions:
+  Enabled: true
+```
+
 Change the files that are inspected with the `GitHubActions` department, and exclude files from one cop with its `Exclude`:
 
 ```yaml
