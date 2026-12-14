@@ -1,6 +1,6 @@
 # Cops
 
-All cops are in the `GitHubActions` department. Five are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
+All cops are in the `GitHubActions` department. Eight are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
 
 ## GitHubActions/ExplicitPermissions
 
@@ -197,4 +197,42 @@ Disabled by default. Requires the commands in `Commands`, `rake`, `rspec`, and `
 
 # good
 - run: bundle exec rake spec
+```
+
+## GitHubActions/DeprecatedCommands
+
+Enabled by default. Reports the workflow commands that GitHub disabled, `::set-output`, `::save-state`, `::set-env`, and `::add-path`, in `run` scripts. The offense is reported at the command, and the message names the environment file to write to instead.
+
+```yaml
+# bad
+- run: echo "::set-output name=version::1.2.3"
+
+# good
+- run: echo "version=1.2.3" >> "$GITHUB_OUTPUT"
+```
+
+## GitHubActions/ScriptInjection
+
+Enabled by default. Reports `${{ }}` expressions in `run` scripts, and in the `script` of `actions/github-script`, that insert text an outsider controls, such as an issue or pull request title or body, a comment, a branch name, or a commit message. The text becomes part of the script, so it can run commands. The offense is reported at the whole expression. Pass the value through `env` instead, so the shell reads it as data.
+
+```yaml
+# bad
+- run: echo "${{ github.event.pull_request.title }}"
+
+# good
+- run: echo "$TITLE"
+  env:
+    TITLE: ${{ github.event.pull_request.title }}
+```
+
+## GitHubActions/IfExpression
+
+Enabled by default. Reports `if` conditions on jobs and steps that mix text with `${{ }}`. GitHub reads such a condition as a non-empty string, so it is always true. Either leave out the `${{ }}`, or put the whole condition inside it.
+
+```yaml
+# bad
+- if: ${{ github.ref }} == 'refs/heads/main'
+
+# good
+- if: github.ref == 'refs/heads/main'
 ```

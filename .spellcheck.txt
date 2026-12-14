@@ -5,11 +5,13 @@ Changelog
 CLI
 dblock
 Dependabot
+DeprecatedCommands
 ExplicitPermissions
 Gemfile
 gemspec
 github
 GitHubActions
+IfExpression
 Invariants
 jactionlint
 JobTimeout
@@ -33,6 +35,7 @@ RubyBundlerCache
 RubyGems
 RubyVersionQuoted
 ruleset
+ScriptInjection
 SHA
 SHAs
 subprocess
