@@ -43,6 +43,11 @@ RSpec.describe RuboCop::GitHubActions::Document do
     expect([range.line, range.column, range.source]).to eq([3, 0, 'jobs'])
   end
 
+  it 'excludes trailing whitespace from the range of block collections' do
+    doc = document("jobs:\n  a:\n    runs-on: x\n\n  b: {}\n")
+    expect(doc.range(doc.jobs.first.value).source).to eq('runs-on: x')
+  end
+
   it 'maps nodes to character offsets after non-ASCII text' do
     doc = document("name: Déjà vu ✓\non: push\njobs:\n  tëst:\n    runs-on: x\n")
     job = doc.jobs.first

@@ -17,3 +17,56 @@ GitHubActions/Concurrency:
   Description: Require a concurrency group on the workflow.
   Enabled: true
   VersionAdded: '0.1'
+
+GitHubActions/NameCapitalization:
+  Description: Use title case for workflow, job, and step names.
+  Enabled: false
+  VersionAdded: '0.1'
+  MinorWords:
+    - a
+    - an
+    - and
+    - as
+    - at
+    - but
+    - by
+    - for
+    - if
+    - in
+    - nor
+    - of
+    - 'on'
+    - or
+    - per
+    - the
+    - to
+    - via
+    - vs
+    - with
+  IgnoredWords: []
+
+GitHubActions/WorkflowFileName:
+  Description: Name the workflow file after the workflow name.
+  Enabled: false
+  VersionAdded: '0.1'
+
+GitHubActions/MatrixEntry:
+  Description: Use a single entry array of inline mappings in matrices.
+  Enabled: false
+  VersionAdded: '0.1'
+
+GitHubActions/PinnedActions:
+  Description: Pin actions to a full commit SHA.
+  Enabled: false
+  VersionAdded: '0.1'
+  AllowedActions: []
+
+GitHubActions/PreferCancelInProgress:
+  Description: Set cancel-in-progress on every concurrency group.
+  Enabled: false
+  VersionAdded: '0.1'
+
+GitHubActions/RequireRunStepShell:
+  Description: Choose a shell for run steps.
+  Enabled: false
+  VersionAdded: '0.1'

@@ -68,3 +68,21 @@ Metrics/AbcSize:
 Metrics/MethodLength:
   Exclude:
     - spec/**/*
+
+GitHubActions/NameCapitalization:
+  Enabled: true
+
+GitHubActions/WorkflowFileName:
+  Enabled: true
+
+GitHubActions/MatrixEntry:
+  Enabled: true
+
+GitHubActions/PinnedActions:
+  Enabled: true
+
+GitHubActions/PreferCancelInProgress:
+  Enabled: true
+
+GitHubActions/RequireRunStepShell:
+  Enabled: true

@@ -45,13 +45,31 @@ module RuboCop
         entries(value(root, 'jobs')).select { |job| mapping?(job.value) }
       end
 
+      # The step mappings of a job, ignoring anything that is not a mapping.
+      def steps(job)
+        sequence = value(job, 'steps')
+        return [] unless sequence?(sequence)
+
+        sequence.children.select { |step| mapping?(step) }
+      end
+
       def mapping?(node)
         node.is_a?(Psych::Nodes::Mapping)
+      end
+
+      def sequence?(node)
+        node.is_a?(Psych::Nodes::Sequence)
+      end
+
+      def scalar_text(node)
+        node.value if node.is_a?(Psych::Nodes::Scalar)
       end
 
       def range(node)
         first = offset(node.start_line, node.start_column)
         last = offset(node.end_line, node.end_column)
+        # Block collections end where the next token starts, so drop the whitespace that follows their content.
+        last -= 1 while last > first && buffer.source[last - 1].match?(/\s/)
         Parser::Source::Range.new(buffer, first, [last, first].max)
       end
 
