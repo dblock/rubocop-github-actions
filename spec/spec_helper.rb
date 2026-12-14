@@ -4,12 +4,16 @@ require 'bundler/setup'
 require_relative 'coverage_setup'
 
 SimpleCov.start do
+  enable_coverage :branch
   skip '/spec/'
+  skip 'lib/rubocop/github_actions/version.rb'
   cover 'lib/**/*.rb'
 end
 
 require 'rubocop-github-actions'
 require 'rspec'
+
+Dir[File.join(__dir__, 'support/**/*.rb')].each { |path| require path }
 
 RSpec.configure do |config|
   config.filter_run_when_matching :focus

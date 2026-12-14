@@ -17,7 +17,8 @@ Gem::Specification.new do |spec|
     'source_code_uri' => spec.homepage,
     'changelog_uri' => "#{spec.homepage}/blob/master/CHANGELOG.md",
     'bug_tracker_uri' => "#{spec.homepage}/issues",
-    'rubygems_mfa_required' => 'true'
+    'rubygems_mfa_required' => 'true',
+    'default_lint_roller_plugin' => 'RuboCop::GitHubActions::Plugin'
   }
   spec.files = Dir['lib/**/*.rb', 'config/**/*.yml', 'docs/**/*.md'] +
                %w[README.md CHANGELOG.md CONTRIBUTING.md DESIGN.md RELEASING.md LICENSE.txt]

@@ -16,6 +16,7 @@ jobs:
   test:
     name: Test (Ruby ${{ matrix.entry.ruby }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:

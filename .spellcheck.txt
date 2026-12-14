@@ -3,12 +3,16 @@ autocorrection
 Changelog
 changelog
 CLI
+dblock
 Dependabot
+ExplicitPermissions
 gemspec
 github
+GitHubActions
 Invariants
 invariants
 jactionlint
+JobTimeout
 linters
 lookups
 md
@@ -22,5 +26,6 @@ SHA
 SHAs
 subprocess
 txt
+whitespace
 worktree
 YAML
