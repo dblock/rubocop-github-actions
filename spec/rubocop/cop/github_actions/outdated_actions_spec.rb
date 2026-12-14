@@ -25,6 +25,10 @@ RSpec.describe RuboCop::Cop::GitHubActions::OutdatedActions do
     expect(offenses(["actions/checkout@#{sha} # v7.0.1"])).to be_empty
   end
 
+  it 'does not read a version from a commit SHA that starts with a digit' do
+    expect(offenses(["actions/checkout@#{'3d' * 20}", "actions/checkout@#{'3d' * 20} # v7.0.1"])).to be_empty
+  end
+
   it 'skips references without a version, local actions, and an empty configuration' do
     expect(offenses(['actions/checkout@main', "actions/checkout@#{sha}", "actions/checkout@#{sha} # latest", 'actions/checkout', './local'])).to be_empty
     expect(offenses(['actions/checkout@v1'], { 'MinimumVersions' => {} })).to be_empty

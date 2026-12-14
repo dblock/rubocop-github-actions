@@ -33,8 +33,7 @@ module RuboCop
         end
 
         def version(node, reference)
-          return reference if reference.match?(VERSION)
-          return unless reference.match?(SHA)
+          return reference.match?(VERSION) ? reference : nil unless reference.match?(SHA)
 
           rest = @document.buffer.source[@document.range(node).end_pos..][/\A[^\n]*/]
           rest[/#\s*(v?\d[\w.]*)/, 1]
