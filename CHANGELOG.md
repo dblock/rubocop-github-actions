@@ -16,4 +16,5 @@
 - [#14](https://github.com/dblock/rubocop-github-actions/pull/14): Build the entries of each workflow mapping once, which cuts the time of all cops by about a third - [@dblock](https://github.com/dblock).
 - [#15](https://github.com/dblock/rubocop-github-actions/pull/15): Rewrite the README for first-time users, and add a configuration page - [@dblock](https://github.com/dblock).
 - [#16](https://github.com/dblock/rubocop-github-actions/pull/16): Fix `OutdatedActions` reading a commit SHA that starts with a digit as a version - [@dblock](https://github.com/dblock).
+- [#17](https://github.com/dblock/rubocop-github-actions/pull/17): Skip reusable workflows in `Concurrency` - [@dblock](https://github.com/dblock).
 - Your contribution here.

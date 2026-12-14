@@ -4,6 +4,8 @@ module RuboCop
   module GitHubActions
     # A parsed workflow that maps YAML nodes back to ranges in the original source buffer.
     class Document
+      include Events
+
       Entry = Struct.new(:key, :value) do
         def name
           key.value if key.is_a?(Psych::Nodes::Scalar)

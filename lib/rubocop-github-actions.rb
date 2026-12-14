@@ -6,6 +6,7 @@ require 'rubocop'
 
 require_relative 'rubocop/github_actions/version'
 require_relative 'rubocop/github_actions/file_types'
+require_relative 'rubocop/github_actions/events'
 require_relative 'rubocop/github_actions/document'
 require_relative 'rubocop/github_actions/source'
 require_relative 'rubocop/github_actions/runner'

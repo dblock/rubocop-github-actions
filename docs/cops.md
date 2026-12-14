@@ -46,7 +46,7 @@ jobs:
 
 ## GitHubActions/Concurrency
 
-Enabled by default. Requires a workflow-level `concurrency` group, so that superseded runs do not pile up. The offense is reported at the `jobs` key.
+Enabled by default. Requires a workflow-level `concurrency` group, so that superseded runs do not pile up. The offense is reported at the `jobs` key. A workflow that only other workflows call, with `workflow_call` as its only event, is skipped, because `github.workflow` in it is the caller's name, so its group could collide with the caller's own group.
 
 ```yaml
 # bad
