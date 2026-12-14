@@ -20,6 +20,10 @@ CI runs in separate `Test`, `Lint`, and `Package` workflows on Ruby 3.3 and 4.0,
 
 Keep specs in `spec/` next to the code they cover, with fixture workflows under `spec/fixtures/`. Cover offenses, clean files, exact line and column positions, configuration options, and error cases. Exercise the real RuboCop CLI in a subprocess when changing plugin loading or file selection. Use `example.com` addresses in fixtures.
 
+## Benchmarks
+
+Run `bundle exec rake bench` for the full profile, or `bundle exec rake bench:quick` for a short one. Both build deterministic workflows from a seed in a temporary directory, check that the offense counts are right before timing, and print a table of the parse phase, all cops, and two end-to-end RuboCop runs. To compare a change, run the same command on the base and on the change on an idle machine, alternate several times, and compare medians. The `Benchmarks` workflow runs the quick profile on demand and posts the table to the job summary. It asserts nothing, because runners vary.
+
 ## Artwork
 
 Do not edit `assets/logo.svg` by hand, and leave the upstream `assets/rubocop-logo.svg` unchanged, with the notice in `assets/RUBOCOP-LICENSE`. Change the composition in `tasks/logo.rb`. With `rsvg-convert` installed, regenerate the SVG and the 512 pixel PNG from the repository root:

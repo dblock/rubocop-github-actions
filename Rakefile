@@ -26,4 +26,15 @@ RuboCop::RakeTask.new
 desc 'Regenerate assets/logo.svg and assets/logo.png (needs rsvg-convert)'
 task(:logo) { Logo.new.write }
 
+desc 'Run the full benchmarks'
+task(:bench) { ruby 'benchmark/run.rb' }
+
+namespace :bench do
+  desc 'Run the quick benchmark profile'
+  task(:quick) do
+    ENV['BENCH_QUICK'] = '1'
+    ruby 'benchmark/run.rb'
+  end
+end
+
 task default: %i[spec rubocop]

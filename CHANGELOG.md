@@ -8,4 +8,5 @@
 - [#6](https://github.com/dblock/rubocop-github-actions/pull/6): Add release automation with ruby-gem-release and RubyGems Trusted Publishing - [@dblock](https://github.com/dblock).
 - [#7](https://github.com/dblock/rubocop-github-actions/pull/7): Add a logo that pairs the RuboCop helmet with a workflow gear - [@dblock](https://github.com/dblock).
 - [#8](https://github.com/dblock/rubocop-github-actions/pull/8): Enable `PinnedActions` and `RubyVersionQuoted` by default - [@dblock](https://github.com/dblock).
+- [#9](https://github.com/dblock/rubocop-github-actions/pull/9): Add benchmarks for parsing, all cops, and full RuboCop runs - [@dblock](https://github.com/dblock).
 - Your contribution here.

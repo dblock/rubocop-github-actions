@@ -64,10 +64,12 @@ RSpec/MultipleExpectations:
 Metrics/AbcSize:
   Exclude:
     - spec/**/*
+    - benchmark/**/*
 
 Metrics/MethodLength:
   Exclude:
     - spec/**/*
+    - benchmark/**/*
 
 GitHubActions/NameCapitalization:
   Enabled: true
