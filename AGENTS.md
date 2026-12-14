@@ -4,12 +4,13 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, validation, and pull request 
 
 ## Purpose and Non-Goals
 
-This gem is a RuboCop plugin with policy and style cops for GitHub Actions workflows, plus Ruby-specific recommendations. It is not a port of actionlint. Do not add expression or type checking, action input validation, shell script checks, injection audits, or network lookups, which stay with actionlint and jactionlint.
+This gem is a RuboCop plugin with policy and style cops for GitHub Actions workflows, plus Ruby-specific recommendations. It is not a port of actionlint. It covers the checks that need only the YAML tree of one file. Do not add expression or type checking, action input validation, shell script checks, or network lookups, which stay with actionlint and jactionlint.
 
 ## Code and Tests
 
 - Cops go in `lib/rubocop/cop/github_actions/`, and plugin and parsing code in `lib/rubocop/github_actions/`.
 - Specs and fixture workflows go in `spec/`, and default cop configuration in `config/`.
+- User documentation goes in README and `docs/`: README stays short, `docs/cops.md` documents each cop, and `docs/configuration.md` documents configuration. Keep `DESIGN.md` to the design and its rationale.
 - Runtime dependencies are `rubocop` and `lint_roller`. Parse YAML with `Psych` directly, and do not depend on `rubocop-yaml`.
 - Benchmarks live in `benchmark/` and run with `bundle exec rake bench` and `bundle exec rake bench:quick`. Keep them working, and report measured before and after numbers for every performance change.
 
@@ -18,7 +19,8 @@ This gem is a RuboCop plugin with policy and style cops for GitHub Actions workf
 - Cops read only the file under inspection, never other files or the network, and never change global state or other plugins' behavior.
 - Offenses point at the exact line and column of the offending YAML key or value, using original source offsets.
 - Source loading applies only to files that match the `GitHubActions` `Include` patterns.
-- Policies tied to a house style are disabled by default, and the Ruby cops are disabled by default.
+- A cop is enabled by default only if it prevents a security or correctness problem in any workflow. House style cops, cops that assume a project setup, and cops that depend on data that ages are disabled by default. `spec/default_config_spec.rb` pins the enabled set.
+- Every cop has an entry in `config/default.yml` and a section in `docs/cops.md`, and `spec/default_config_spec.rb` checks both.
 - Do not add autocorrection unless the rewrite is always safe.
 - Do not add a dependency for something Psych or RuboCop already provides.
 - Keep `assets/rubocop-logo.svg` and its license notice unchanged, and regenerate `assets/logo.svg` and `assets/logo.png` with `bundle exec rake logo`, not by hand.

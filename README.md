@@ -4,11 +4,13 @@
 
 [![Test](https://github.com/dblock/rubocop-github-actions/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/rubocop-github-actions/actions/workflows/test.yml) [![Lint](https://github.com/dblock/rubocop-github-actions/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/rubocop-github-actions/actions/workflows/lint.yml) [![Package](https://github.com/dblock/rubocop-github-actions/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/rubocop-github-actions/actions/workflows/package.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/rubocop-github-actions/badge.svg?branch=master)](https://coveralls.io/github/dblock/rubocop-github-actions?branch=master)
 
-RuboCop cops for the policy and style of GitHub Actions workflows, including recommendations for Ruby projects. It complements correctness linters such as [actionlint](https://github.com/rhysd/actionlint) and [jactionlint](https://github.com/jdx/jactionlint), which check expressions, action inputs, and scripts.
+RuboCop cops that lint GitHub Actions workflows, with the same offense output, `.rubocop.yml` configuration, and `# rubocop:disable` comments you already use for Ruby. It catches workflow mistakes that GitHub ignores silently, such as a misspelled `timeout-minute` key, and security problems such as pasting an issue title into a shell script. Ruby projects also get cops for their setup and test workflows.
+
+It covers the checks that need only the workflow file. It complements [actionlint](https://github.com/rhysd/actionlint) and [jactionlint](https://github.com/jdx/jactionlint), which check expression types, shell scripts, and action inputs.
 
 ## Installation
 
-The gem is not published yet. Once it is, add it to the `Gemfile`:
+Requires Ruby 3.3 or later and RuboCop 1.72.1 or later, before 2.0. Add the gem to the `Gemfile` and run `bundle install`:
 
 ```ruby
 gem 'rubocop-github-actions', require: false
@@ -23,43 +25,24 @@ plugins:
   - rubocop-github-actions
 ```
 
-Run `bundle exec rubocop`. RuboCop now also inspects `.github/workflows/*.yml` and `.github/workflows/*.yaml`, and reports offenses at the exact line and column:
+Then run `bundle exec rubocop`. RuboCop now also inspects `.github/workflows/*.yml` and `.github/workflows/*.yaml`, and reports offenses at the exact line and column of the key or value:
 
 ```text
-.github/workflows/test.yml:8:3: C: GitHubActions/JobTimeout: Set `timeout-minutes` on this job.
+.github/workflows/test.yml:4:3: C: GitHubActions/JobTimeout: Set timeout-minutes on this job.
 ```
 
-Disable a cop for one place with a comment, as in Ruby: `test: # rubocop:disable GitHubActions/JobTimeout`.
-
-## Configuration
-
-Sixteen cops are enabled by default: `ExplicitPermissions`, `JobTimeout`, `Concurrency`, `PinnedActions`, `RubyVersionQuoted`, `DeprecatedCommands`, `ScriptInjection`, `IfExpression`, `UnknownKeys`, `JobNeeds`, `DuplicateIds`, `InvalidPermissions`, `UnknownEvents`, `InvalidCron`, `StepKind`, and `EmptyMatrix`. Enable the others one by one, and disable a default one the same way:
+Sixteen cops are enabled by default, the ones that prevent a security or correctness problem in any workflow. Disable one for a single place with a comment, as in Ruby:
 
 ```yaml
-GitHubActions/MatrixEntry:
-  Enabled: true
-
-GitHubActions/PinnedActions:
-  Enabled: false
-```
-
-Change the files that are inspected with the `GitHubActions` department, and exclude files from one cop with its `Exclude`:
-
-```yaml
-GitHubActions:
-  Include:
-    - '.github/workflows/*.yml'
-    - 'ci/*.yml'
-
-GitHubActions/JobTimeout:
-  Exclude:
-    - '.github/workflows/release.yml'
+jobs:
+  test: # rubocop:disable GitHubActions/JobTimeout
 ```
 
 ## Documentation
 
-- [Cops](docs/cops.md) describes each cop with examples.
-- [DESIGN.md](DESIGN.md) describes the design and the planned cops.
+- [Cops](docs/cops.md) describes each cop with examples, and says which are enabled by default.
+- [Configuration](docs/configuration.md) explains how to enable and disable cops, set cop options, and choose which files are inspected.
+- [DESIGN.md](DESIGN.md) describes how the plugin loads and parses workflows.
 
 ## Contributing
 
