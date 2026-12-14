@@ -10,7 +10,8 @@ RSpec.describe 'default configuration' do
       'GitHubActions/ExplicitPermissions', 'GitHubActions/JobTimeout', 'GitHubActions/Concurrency',
       'GitHubActions/PinnedActions', 'GitHubActions/RubyVersionQuoted', 'GitHubActions/DeprecatedCommands',
       'GitHubActions/ScriptInjection', 'GitHubActions/IfExpression', 'GitHubActions/UnknownKeys',
-      'GitHubActions/JobNeeds', 'GitHubActions/DuplicateIds'
+      'GitHubActions/JobNeeds', 'GitHubActions/DuplicateIds', 'GitHubActions/InvalidPermissions',
+      'GitHubActions/UnknownEvents', 'GitHubActions/InvalidCron', 'GitHubActions/StepKind', 'GitHubActions/EmptyMatrix'
     )
   end
 

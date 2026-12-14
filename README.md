@@ -33,7 +33,7 @@ Disable a cop for one place with a comment, as in Ruby: `test: # rubocop:disable
 
 ## Configuration
 
-Eleven cops are enabled by default: `ExplicitPermissions`, `JobTimeout`, `Concurrency`, `PinnedActions`, `RubyVersionQuoted`, `DeprecatedCommands`, `ScriptInjection`, `IfExpression`, `UnknownKeys`, `JobNeeds`, and `DuplicateIds`. Enable the others one by one, and disable a default one the same way:
+Sixteen cops are enabled by default: `ExplicitPermissions`, `JobTimeout`, `Concurrency`, `PinnedActions`, `RubyVersionQuoted`, `DeprecatedCommands`, `ScriptInjection`, `IfExpression`, `UnknownKeys`, `JobNeeds`, `DuplicateIds`, `InvalidPermissions`, `UnknownEvents`, `InvalidCron`, `StepKind`, and `EmptyMatrix`. Enable the others one by one, and disable a default one the same way:
 
 ```yaml
 GitHubActions/MatrixEntry:

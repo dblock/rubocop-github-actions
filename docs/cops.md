@@ -1,6 +1,6 @@
 # Cops
 
-All cops are in the `GitHubActions` department. Eleven are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
+All cops are in the `GitHubActions` department. Sixteen are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
 
 ## GitHubActions/ExplicitPermissions
 
@@ -283,4 +283,75 @@ steps:
     run: make
   - id: build
     run: make test
+```
+
+## GitHubActions/InvalidPermissions
+
+Enabled by default. Reports `permissions`, on the workflow or on a job, with a scope GitHub does not have, a value other than `read`, `write`, or `none`, or a text value other than `read-all` or `write-all`. A misspelled scope is ignored, so the token keeps the default access. Unknown scopes are reported at the key, and bad values at the value.
+
+```yaml
+# bad
+permissions:
+  content: read
+
+# good
+permissions:
+  contents: read
+```
+
+## GitHubActions/UnknownEvents
+
+Enabled by default. Reports events in `on` that GitHub does not have, whether `on` is a name, a list, or a mapping. The offense is reported at the event.
+
+```yaml
+# bad
+on: [push, pull-request]
+
+# good
+on: [push, pull_request]
+```
+
+## GitHubActions/InvalidCron
+
+Enabled by default. Reports `cron` values in `schedule` that are not five valid fields: minute, hour, day of the month, month, and day of the week. Lists, ranges, steps, and the month and weekday names are accepted. The message names the first invalid field.
+
+```yaml
+# bad
+schedule:
+  - cron: '60 0 * * *'
+
+# good
+schedule:
+  - cron: '0 0 * * *'
+```
+
+## GitHubActions/StepKind
+
+Enabled by default. Requires every step to have exactly one of `uses` and `run`. A step with neither is reported at its first key, and a step with both at `run`.
+
+```yaml
+# bad
+steps:
+  - name: Test
+
+# good
+steps:
+  - name: Test
+    run: bundle exec rake
+```
+
+## GitHubActions/EmptyMatrix
+
+Enabled by default. Reports a `matrix` with no dimensions and no `include`, at the `matrix` key, and a dimension with no values, at the dimension key. GitHub fails a job whose matrix is empty.
+
+```yaml
+# bad
+strategy:
+  matrix:
+    ruby: []
+
+# good
+strategy:
+  matrix:
+    ruby: ['3.3', '4.0']
 ```
