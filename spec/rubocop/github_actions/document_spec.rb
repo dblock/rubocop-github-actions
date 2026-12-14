@@ -61,6 +61,12 @@ RSpec.describe RuboCop::GitHubActions::Document do
     expect(doc.entries(nil)).to eq([])
   end
 
+  it 'yields every pair of every mapping, in source order' do
+    doc = document("on: push\njobs:\n  a:\n    steps:\n      - run: x\n")
+    expect(doc.each_entry.map(&:name)).to eq(%w[on jobs a steps run])
+    expect(doc.each_entry(nil).to_a).to eq([])
+  end
+
   it 'has no name for a key that is not a scalar' do
     doc = document("? [a, b]\n: c\njobs:\n  x: {}\n")
     expect(doc.entries(doc.root).first.name).to be_nil

@@ -27,7 +27,10 @@ rebase
 RequireRunStepShell
 RuboCop
 rubocop
+RubyBundleExec
+RubyBundlerCache
 RubyGems
+RubyVersionQuoted
 SHA
 SHAs
 subprocess

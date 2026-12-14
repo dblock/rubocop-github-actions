@@ -45,6 +45,13 @@ module RuboCop
         entries(value(root, 'jobs')).select { |job| mapping?(job.value) }
       end
 
+      # Yields every key and value pair of every mapping below the node, in source order.
+      def each_entry(node = root, &block)
+        return enum_for(:each_entry, node) unless block
+
+        walk(node, &block)
+      end
+
       # The step mappings of a job, ignoring anything that is not a mapping.
       def steps(job)
         sequence = value(job, 'steps')
@@ -74,6 +81,17 @@ module RuboCop
       end
 
       private
+
+      def walk(node, &block)
+        if mapping?(node)
+          entries(node).each do |entry|
+            block.call(entry)
+            walk(entry.value, &block)
+          end
+        elsif sequence?(node)
+          node.children.each { |child| walk(child, &block) }
+        end
+      end
 
       def parse(source)
         Psych.parse_stream(source).children.first&.children&.first
