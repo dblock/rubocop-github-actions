@@ -33,11 +33,14 @@ Disable a cop for one place with a comment, as in Ruby: `test: # rubocop:disable
 
 ## Configuration
 
-Three cops are enabled by default. Enable the others one by one:
+Five cops are enabled by default: `ExplicitPermissions`, `JobTimeout`, `Concurrency`, `PinnedActions`, and `RubyVersionQuoted`. Enable the others one by one, and disable a default one the same way:
 
 ```yaml
-GitHubActions/PinnedActions:
+GitHubActions/MatrixEntry:
   Enabled: true
+
+GitHubActions/PinnedActions:
+  Enabled: false
 ```
 
 Change the files that are inspected with the `GitHubActions` department, and exclude files from one cop with its `Exclude`:

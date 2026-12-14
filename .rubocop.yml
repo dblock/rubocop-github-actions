@@ -78,16 +78,10 @@ GitHubActions/WorkflowFileName:
 GitHubActions/MatrixEntry:
   Enabled: true
 
-GitHubActions/PinnedActions:
-  Enabled: true
-
 GitHubActions/PreferCancelInProgress:
   Enabled: true
 
 GitHubActions/RequireRunStepShell:
-  Enabled: true
-
-GitHubActions/RubyVersionQuoted:
   Enabled: true
 
 GitHubActions/RubyBundlerCache:
