@@ -32,6 +32,8 @@ The plugin follows the structure of `rubocop-prose`. A `lint_roller` plugin regi
 
 Benchmarks use `benchmark-ips`, not hand-rolled timers. `benchmark/corpus.rb` generates workflows from a seed, with a known mix of offenses. `benchmark/run.rb` measures parsing and all cops separately at several sizes, and a full in-process RuboCop run with and without workflows, so plugin startup cost shows up on its own. Every phase checks its offense count before timing, so a broken change cannot look fast. The quick profile runs only on demand in the `Benchmarks` workflow, and it asserts no thresholds.
 
+Every cop reads the same document, so `Document#entries` builds the entries of each mapping once and shares them. Profiling found no single hot cop: the time was spread across the cops, each repeating the same scans. Caching the jobs and steps lists as well gave no measurable gain, so it was left out.
+
 ## Artwork
 
 The logo pairs the RuboCop helmet with a gear that holds a play button, the symbol of a workflow, in the way rubocop-prose pairs the helmet with a scroll. It keeps both silhouettes legible at the README's 107 pixel display size, and its opaque white background keeps contrast on dark pages.

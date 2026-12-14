@@ -15,6 +15,7 @@ module RuboCop
       def initialize(buffer)
         @buffer = buffer
         @line_offsets = line_offsets(buffer.source)
+        @entries = {}.compare_by_identity
         @root = parse(buffer.source)
       end
 
@@ -26,7 +27,7 @@ module RuboCop
       def entries(mapping)
         return [] unless mapping?(mapping)
 
-        mapping.children.each_slice(2).map { |key, value| Entry.new(key, value) }
+        @entries[mapping] ||= mapping.children.each_slice(2).map { |key, value| Entry.new(key, value) }.freeze
       end
 
       def entry(mapping, name)

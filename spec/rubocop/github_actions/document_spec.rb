@@ -77,4 +77,10 @@ RSpec.describe RuboCop::GitHubActions::Document do
     expect(doc.all_steps.size).to eq(4)
     expect(doc.run_scripts.map(&:value)).to eq(%w[one three])
   end
+
+  it 'builds the entries of a mapping once' do
+    doc = document("on: push\njobs:\n  a: {}\n")
+    expect(doc.entries(doc.root)).to equal(doc.entries(doc.root))
+    expect(doc.entries(doc.root)).to be_frozen
+  end
 end
