@@ -1,6 +1,13 @@
 # Cops
 
-All cops are in the `GitHubActions` department. Sixteen are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
+All cops are in the `GitHubActions` department. They inspect workflows only, which are YAML files with a `jobs` mapping. Sixteen are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, assume a project setup that not every repository has, or depend on data that ages, so they are opt in. To enable or disable cops and set their options, see [Configuration](configuration.md).
+
+- Security and safety: `ExplicitPermissions`, `PinnedActions`, `ScriptInjection`, `DeprecatedCommands`, and `IfExpression`.
+- Workflow structure: `UnknownKeys`, `UnknownEvents`, `InvalidPermissions`, `InvalidCron`, `StepKind`, `EmptyMatrix`, `JobNeeds`, and `DuplicateIds`.
+- Robustness: `JobTimeout`, `Concurrency`, and `PreferCancelInProgress`.
+- Style: `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, and `RequireRunStepShell`.
+- Ruby projects: `RubyVersionQuoted`, `RubyBundlerCache`, and `RubyBundleExec`.
+- Data driven, opt in: `RunnerLabels` and `OutdatedActions`.
 
 ## GitHubActions/ExplicitPermissions
 
