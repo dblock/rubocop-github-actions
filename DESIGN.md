@@ -28,6 +28,10 @@ The plugin follows the structure of `rubocop-prose`. A `lint_roller` plugin regi
 - `Runner#get_processed_source` builds a `ProcessedSource` for them with `github_actions: true`.
 - `ProcessedSource` keeps the YAML text as the buffer, with an empty Ruby syntax tree. It reports `valid_syntax?` as false, so RuboCop runs only the cops that opt in through `on_other_file`, and none of the Ruby cops. It also supplies comments that hold `rubocop:` directives, and line tokens, so that RuboCop can tell a directive on its own line from one after code. As a result, `# rubocop:disable` and `# rubocop:enable` work in YAML. A `#` inside a quoted string is not a comment, and directives are matched only after whitespace.
 
+## Benchmarks
+
+Benchmarks use `benchmark-ips`, not hand-rolled timers. `benchmark/corpus.rb` generates workflows from a seed, with a known mix of offenses. `benchmark/run.rb` measures parsing and all cops separately at several sizes, and a full in-process RuboCop run with and without workflows, so plugin startup cost shows up on its own. Every phase checks its offense count before timing, so a broken change cannot look fast. The quick profile runs only on demand in the `Benchmarks` workflow, and it asserts no thresholds.
+
 ## Artwork
 
 The logo pairs the RuboCop helmet with a gear that holds a play button, the symbol of a workflow, in the way rubocop-prose pairs the helmet with a scroll. It keeps both silhouettes legible at the README's 107 pixel display size, and its opaque white background keeps contrast on dark pages.

@@ -11,6 +11,7 @@ This gem is a RuboCop plugin with policy and style cops for GitHub Actions workf
 - Cops go in `lib/rubocop/cop/github_actions/`, and plugin and parsing code in `lib/rubocop/github_actions/`.
 - Specs and fixture workflows go in `spec/`, and default cop configuration in `config/`.
 - Runtime dependencies are `rubocop` and `lint_roller`. Parse YAML with `Psych` directly, and do not depend on `rubocop-yaml`.
+- Benchmarks live in `benchmark/` and run with `bundle exec rake bench` and `bundle exec rake bench:quick`. Keep them working, and report measured before and after numbers for every performance change.
 
 ## Invariants
 
