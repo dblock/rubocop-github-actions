@@ -6,6 +6,7 @@ CLI
 dblock
 Dependabot
 ExplicitPermissions
+Gemfile
 gemspec
 github
 GitHubActions

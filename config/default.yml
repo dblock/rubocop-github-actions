@@ -57,7 +57,7 @@ GitHubActions/MatrixEntry:
 
 GitHubActions/PinnedActions:
   Description: Pin actions to a full commit SHA.
-  Enabled: false
+  Enabled: true
   VersionAdded: '0.1'
   AllowedActions: []
 
@@ -73,7 +73,7 @@ GitHubActions/RequireRunStepShell:
 
 GitHubActions/RubyVersionQuoted:
   Description: Quote Ruby versions, because YAML reads 3.10 as a number.
-  Enabled: false
+  Enabled: true
   VersionAdded: '0.1'
   Keys:
     - ruby

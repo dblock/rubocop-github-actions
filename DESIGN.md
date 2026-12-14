@@ -4,11 +4,11 @@
 
 ## Status
 
-Implemented: the plugin and workflow loading, and the twelve cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `JobTimeout`, and `Concurrency` are enabled by default, and the others are opt in. They are `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, `RequireRunStepShell`, and the Ruby recommendations `RubyVersionQuoted`, `RubyBundlerCache`, and `RubyBundleExec`.
+Implemented: the plugin and workflow loading, and the twelve cops described in [docs/cops.md](docs/cops.md): `ExplicitPermissions`, `JobTimeout`, `Concurrency`, `PinnedActions`, and `RubyVersionQuoted` are enabled by default, and the others are opt in. They are `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PreferCancelInProgress`, `RequireRunStepShell`, `RubyBundlerCache`, and `RubyBundleExec`.
 
 ## Cop Conventions
 
-All cops live in a flat `GitHubActions` department, as `GitHubActions/<Name>`, and report offenses on the exact YAML key or value. There is no autocorrection, because each rule needs a human decision. Cops that encode a house style are disabled by default. Cop options are documented next to each cop, and word lists use quoted strings, because YAML reads `on` and `no` as booleans.
+All cops live in a flat `GitHubActions` department, as `GitHubActions/<Name>`, and report offenses on the exact YAML key or value. There is no autocorrection, because each rule needs a human decision. A cop is enabled by default only if it prevents a security or correctness problem in any workflow, such as a moved tag or a Ruby version that YAML turns into a number. Cops that encode a house style, or that assume a project setup, are disabled: `RubyBundlerCache` fails without a Gemfile, and `RubyBundleExec` flags tools installed outside the bundle. Cop options are documented next to each cop, and word lists use quoted strings, because YAML reads `on` and `no` as booleans.
 
 ## Later Candidates
 

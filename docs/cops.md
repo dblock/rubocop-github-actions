@@ -1,6 +1,6 @@
 # Cops
 
-All cops are in the `GitHubActions` department. They inspect workflows only, which are YAML files with a `jobs` mapping.
+All cops are in the `GitHubActions` department. Five are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
 
 ## GitHubActions/ExplicitPermissions
 
@@ -111,7 +111,7 @@ matrix:
 
 ## GitHubActions/PinnedActions
 
-Disabled by default. Requires `uses` to point at a full 40-character commit SHA, so that a moved tag cannot change what runs. Local actions that start with `./` and `docker://` images are skipped. It does not use the network, and it does not check that the SHA matches the version in the comment. Use `AllowedActions`, a list of patterns that match `owner/repo`, for actions you trust.
+Enabled by default. Requires `uses` to point at a full 40-character commit SHA, so that a moved tag cannot change what runs. Local actions that start with `./` and `docker://` images are skipped. It does not use the network, and it does not check that the SHA matches the version in the comment. Use `AllowedActions`, a list of patterns that match `owner/repo`, for actions you trust.
 
 ```yaml
 # bad
@@ -123,7 +123,6 @@ Disabled by default. Requires `uses` to point at a full 40-character commit SHA,
 
 ```yaml
 GitHubActions/PinnedActions:
-  Enabled: true
   AllowedActions:
     - 'actions/*'
 ```
@@ -160,7 +159,7 @@ defaults:
 
 ## GitHubActions/RubyVersionQuoted
 
-Disabled by default. Requires Ruby versions to be quoted, because YAML reads an unquoted `3.10` as the number 3.1 and `4.0` as 4. It checks the values of the keys in `Keys`, `ruby` and `ruby-version` by default, wherever they appear, including matrix entries and lists. Versions such as `3.3.1` and `head` are already strings and are accepted.
+Enabled by default. Requires Ruby versions to be quoted, because YAML reads an unquoted `3.10` as the number 3.1 and `4.0` as 4. It checks the values of the keys in `Keys`, `ruby` and `ruby-version` by default, wherever they appear, including matrix entries and lists. Versions such as `3.3.1` and `head` are already strings and are accepted.
 
 ```yaml
 # bad
