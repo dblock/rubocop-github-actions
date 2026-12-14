@@ -10,4 +10,5 @@
 - [#8](https://github.com/dblock/rubocop-github-actions/pull/8): Enable `PinnedActions` and `RubyVersionQuoted` by default - [@dblock](https://github.com/dblock).
 - [#9](https://github.com/dblock/rubocop-github-actions/pull/9): Add benchmarks for parsing, all cops, and full RuboCop runs - [@dblock](https://github.com/dblock).
 - [#10](https://github.com/dblock/rubocop-github-actions/pull/10): Add the `DeprecatedCommands`, `ScriptInjection`, and `IfExpression` cops - [@dblock](https://github.com/dblock).
+- [#11](https://github.com/dblock/rubocop-github-actions/pull/11): Add the `UnknownKeys`, `JobNeeds`, and `DuplicateIds` cops - [@dblock](https://github.com/dblock).
 - Your contribution here.

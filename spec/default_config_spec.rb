@@ -9,7 +9,8 @@ RSpec.describe 'default configuration' do
     expect(enabled).to contain_exactly(
       'GitHubActions/ExplicitPermissions', 'GitHubActions/JobTimeout', 'GitHubActions/Concurrency',
       'GitHubActions/PinnedActions', 'GitHubActions/RubyVersionQuoted', 'GitHubActions/DeprecatedCommands',
-      'GitHubActions/ScriptInjection', 'GitHubActions/IfExpression'
+      'GitHubActions/ScriptInjection', 'GitHubActions/IfExpression', 'GitHubActions/UnknownKeys',
+      'GitHubActions/JobNeeds', 'GitHubActions/DuplicateIds'
     )
   end
 
