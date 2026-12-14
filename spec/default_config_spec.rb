@@ -7,7 +7,7 @@ RSpec.describe 'default configuration' do
   it 'enables only the cops that prevent security or correctness problems' do
     enabled = cops.select { |_, settings| settings['Enabled'] }.keys
     expect(enabled).to contain_exactly(
-      'GitHubActions/ExplicitPermissions', 'GitHubActions/JobTimeout', 'GitHubActions/Concurrency',
+      'GitHubActions/ExplicitPermissions', 'GitHubActions/Concurrency',
       'GitHubActions/PinnedActions', 'GitHubActions/RubyVersionQuoted', 'GitHubActions/DeprecatedCommands',
       'GitHubActions/ScriptInjection', 'GitHubActions/IfExpression', 'GitHubActions/UnknownKeys',
       'GitHubActions/JobNeeds', 'GitHubActions/DuplicateIds', 'GitHubActions/InvalidPermissions',

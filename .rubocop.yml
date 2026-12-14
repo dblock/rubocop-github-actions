@@ -91,3 +91,6 @@ GitHubActions/RubyBundlerCache:
 
 GitHubActions/RubyBundleExec:
   Enabled: true
+
+GitHubActions/JobTimeout:
+  Enabled: true

@@ -18,7 +18,7 @@ To disable a cop for one place, add a comment on the line, or on its own line to
 
 ```yaml
 jobs:
-  test: # rubocop:disable GitHubActions/JobTimeout
+  test: # rubocop:disable GitHubActions/ExplicitPermissions
 ```
 
 ## Choosing the Files
@@ -35,7 +35,7 @@ GitHubActions:
 Exclude files from RuboCop as a whole with `AllCops/Exclude`, or from one cop with its `Exclude`:
 
 ```yaml
-GitHubActions/JobTimeout:
+GitHubActions/Concurrency:
   Exclude:
     - '.github/workflows/release.yml'
 ```

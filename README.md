@@ -28,14 +28,14 @@ plugins:
 Then run `bundle exec rubocop`. RuboCop now also inspects `.github/workflows/*.yml` and `.github/workflows/*.yaml`, and reports offenses at the exact line and column of the key or value:
 
 ```text
-.github/workflows/test.yml:4:3: C: GitHubActions/JobTimeout: Set timeout-minutes on this job.
+.github/workflows/test.yml:3:1: C: GitHubActions/Concurrency: Set a concurrency group on the workflow.
 ```
 
-Sixteen cops are enabled by default, the ones that prevent a security or correctness problem in any workflow. Disable one for a single place with a comment, as in Ruby:
+Fifteen cops are enabled by default, the ones that prevent a security or correctness problem in any workflow. Disable one for a single place with a comment, as in Ruby:
 
 ```yaml
 jobs:
-  test: # rubocop:disable GitHubActions/JobTimeout
+  test: # rubocop:disable GitHubActions/ExplicitPermissions
 ```
 
 ## Documentation

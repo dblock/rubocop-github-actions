@@ -19,7 +19,7 @@ RSpec.describe 'installed rubocop executable' do
   it 'loads the plugin from .rubocop.yml, discovers hidden workflows, and reads standard input' do
     Dir.mktmpdir('rubocop-github-actions') do |dir|
       FileUtils.mkdir_p(File.join(dir, '.github/workflows'))
-      File.write(File.join(dir, '.rubocop.yml'), "plugins:\n  - rubocop-github-actions\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\n")
+      File.write(File.join(dir, '.rubocop.yml'), "plugins:\n  - rubocop-github-actions\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\nGitHubActions/JobTimeout:\n  Enabled: true\n")
       File.write(File.join(dir, '.github/workflows/test.yml'), workflow)
 
       output, status = rubocop(dir)

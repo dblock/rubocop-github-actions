@@ -5,7 +5,7 @@ require 'stringio'
 require 'tmpdir'
 
 RSpec.describe 'rubocop command line' do
-  let(:config) { "plugins:\n  - rubocop-github-actions\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\n" }
+  let(:config) { "plugins:\n  - rubocop-github-actions\nAllCops:\n  NewCops: disable\n  SuggestExtensions: false\nGitHubActions/JobTimeout:\n  Enabled: true\n" }
   let(:workflow) do
     <<~YAML
       name: Test
@@ -119,7 +119,7 @@ RSpec.describe 'rubocop command line' do
   end
 
   it 'honors custom Include patterns and cop Exclude settings' do
-    custom = "#{config}GitHubActions:\n  Include:\n    - 'ci/*.yml'\nGitHubActions/JobTimeout:\n  Exclude:\n    - 'ci/skipped.yml'\n"
+    custom = "#{config}GitHubActions:\n  Include:\n    - 'ci/*.yml'\n".sub("JobTimeout:\n  Enabled: true\n", "JobTimeout:\n  Enabled: true\n  Exclude:\n    - 'ci/skipped.yml'\n")
     project('.rubocop.yml' => custom, 'ci/a.yml' => workflow, 'ci/skipped.yml' => workflow, '.github/workflows/test.yml' => workflow) do |dir|
       output, = rubocop(dir)
       expect(output).to include('ci/a.yml:8:3')

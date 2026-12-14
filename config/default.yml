@@ -10,7 +10,7 @@ GitHubActions/ExplicitPermissions:
 
 GitHubActions/JobTimeout:
   Description: Require timeout-minutes on every job.
-  Enabled: true
+  Enabled: false
   VersionAdded: '0.1'
 
 GitHubActions/Concurrency:
