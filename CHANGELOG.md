@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (Next)
+## 0.1.0 (2026/12/14)
 
 - [#2](https://github.com/dblock/rubocop-github-actions/pull/2): Add the plugin, workflow file loading, and the `ExplicitPermissions`, `JobTimeout`, and `Concurrency` cops - [@dblock](https://github.com/dblock).
 - [#4](https://github.com/dblock/rubocop-github-actions/pull/4): Add the opt-in `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, and `RequireRunStepShell` cops - [@dblock](https://github.com/dblock).
@@ -19,4 +19,3 @@
 - [#17](https://github.com/dblock/rubocop-github-actions/pull/17): Skip reusable workflows in `Concurrency` - [@dblock](https://github.com/dblock).
 - [#18](https://github.com/dblock/rubocop-github-actions/pull/18): Disable `JobTimeout` by default - [@dblock](https://github.com/dblock).
 - [#20](https://github.com/dblock/rubocop-github-actions/pull/20): Report plain decimal Ruby versions in `RubyVersionQuoted`, with `EnforcedStyle: all` to also require quotes on integers - [@dblock](https://github.com/dblock).
-- Your contribution here.
