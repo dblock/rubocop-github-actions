@@ -355,3 +355,41 @@ strategy:
   matrix:
     ruby: ['3.3', '4.0']
 ```
+
+## GitHubActions/RunnerLabels
+
+Disabled by default, because many projects use their own runners. Reports `runs-on` labels that are not GitHub-hosted runners, such as a removed `ubuntu-20.04` or a typo. A label that reads `${{ matrix.os }}`, or `${{ matrix.entry.os }}`, stands for the values in the matrix, which are checked at their position. Jobs with `self-hosted`, runner groups, and other expressions are skipped. The `Labels` option holds the hosted runners from the [runner images list](https://github.com/actions/runner-images#available-images). Add labels of your own runners to `AdditionalLabels`.
+
+```yaml
+GitHubActions/RunnerLabels:
+  Enabled: true
+  AdditionalLabels:
+    - big-runner
+```
+
+```yaml
+# bad
+runs-on: ubuntu-20.04
+
+# good
+runs-on: ubuntu-latest
+```
+
+## GitHubActions/OutdatedActions
+
+Disabled by default, because the versions it knows age. Reports actions used at an older major version than `MinimumVersions` lists, at the `uses` value. The version comes from the tag, or from the `# v1.2.3` comment after a commit SHA, so it works with `PinnedActions`. A reference without a version, such as `@main`, is skipped. `MinimumVersions` maps an action to its minimum major version, and the defaults are the latest majors of common actions. Add your own, or lower one to accept older versions.
+
+```yaml
+GitHubActions/OutdatedActions:
+  Enabled: true
+  MinimumVersions:
+    actions/checkout: 6
+```
+
+```yaml
+# bad
+- uses: actions/checkout@v4
+
+# good
+- uses: actions/checkout@v7
+```

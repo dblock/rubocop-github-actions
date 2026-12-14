@@ -148,3 +148,49 @@ GitHubActions/EmptyMatrix:
   Description: Do not use a matrix without values.
   Enabled: true
   VersionAdded: '0.1'
+
+GitHubActions/RunnerLabels:
+  Description: Use runner labels that GitHub provides.
+  Enabled: false
+  VersionAdded: '0.1'
+  Labels:
+    - macos-15
+    - macos-15-intel
+    - macos-15-large
+    - macos-15-xlarge
+    - macos-26
+    - macos-26-intel
+    - macos-26-large
+    - macos-26-xlarge
+    - macos-latest
+    - macos-latest-large
+    - ubuntu-22.04
+    - ubuntu-22.04-arm
+    - ubuntu-24.04
+    - ubuntu-24.04-arm
+    - ubuntu-26.04
+    - ubuntu-26.04-arm
+    - ubuntu-latest
+    - ubuntu-slim
+    - windows-11-arm
+    - windows-11-vs2026-arm
+    - windows-2022
+    - windows-2025
+    - windows-2025-vs2026
+    - windows-latest
+  AdditionalLabels: []
+
+GitHubActions/OutdatedActions:
+  Description: Use current major versions of common actions.
+  Enabled: false
+  VersionAdded: '0.1'
+  MinimumVersions:
+    actions/cache: 6
+    actions/checkout: 7
+    actions/download-artifact: 8
+    actions/github-script: 9
+    actions/setup-go: 7
+    actions/setup-java: 6
+    actions/setup-node: 7
+    actions/setup-python: 7
+    actions/upload-artifact: 7

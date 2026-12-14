@@ -1,4 +1,5 @@
 actionlint
+AdditionalLabels
 AllowedKeys
 autocorrection
 booleans
@@ -26,8 +27,11 @@ linters
 lookups
 MatrixEntry
 md
+MinimumVersions
 NameCapitalization
 namespace
+os
+OutdatedActions
 PinnedActions
 PNG
 POSIX
@@ -43,6 +47,7 @@ RubyBundlerCache
 RubyGems
 RubyVersionQuoted
 ruleset
+RunnerLabels
 ScriptInjection
 SHA
 SHAs
