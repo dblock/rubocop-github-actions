@@ -1,6 +1,6 @@
 # Cops
 
-All cops are in the `GitHubActions` department. Eight are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
+All cops are in the `GitHubActions` department. Eleven are enabled by default: the ones that prevent a security or correctness problem for any workflow. The others encode a house style, or assume a project setup that not every repository has, so they are opt in. They inspect workflows only, which are YAML files with a `jobs` mapping.
 
 ## GitHubActions/ExplicitPermissions
 
@@ -235,4 +235,52 @@ Enabled by default. Reports `if` conditions on jobs and steps that mix text with
 
 # good
 - if: github.ref == 'refs/heads/main'
+```
+
+## GitHubActions/UnknownKeys
+
+Enabled by default. Reports keys that GitHub does not know on the workflow, on jobs, on steps, and in `strategy`. GitHub ignores a misspelled key silently, so a typo such as `timeout-minute` leaves the setting off. The offense is reported at the key, with a suggestion when one is close. List keys that GitHub added after this cop was written in `AllowedKeys`.
+
+```yaml
+# bad
+jobs:
+  test:
+    timeout-minute: 10
+
+# good
+jobs:
+  test:
+    timeout-minutes: 10
+```
+
+```yaml
+GitHubActions/UnknownKeys:
+  AllowedKeys:
+    - snapshot-name
+```
+
+## GitHubActions/JobNeeds
+
+Enabled by default. Reports a `needs` entry that names a job that does not exist, at the entry, and every job that needs itself through a cycle, at the job key.
+
+```yaml
+# bad
+jobs:
+  deploy:
+    needs: tset
+  test:
+    needs: deploy
+```
+
+## GitHubActions/DuplicateIds
+
+Enabled by default. Reports a job id that appears twice in `jobs`, and a step `id` that repeats within a job, at the second use. A repeated step id makes `steps.<id>` refer to only one of the steps.
+
+```yaml
+# bad
+steps:
+  - id: build
+    run: make
+  - id: build
+    run: make test
 ```

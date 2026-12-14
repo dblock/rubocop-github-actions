@@ -107,3 +107,19 @@ GitHubActions/IfExpression:
   Description: Do not mix text with an expression in an if condition.
   Enabled: true
   VersionAdded: '0.1'
+
+GitHubActions/UnknownKeys:
+  Description: Do not use keys that GitHub does not know.
+  Enabled: true
+  VersionAdded: '0.1'
+  AllowedKeys: []
+
+GitHubActions/JobNeeds:
+  Description: Only need jobs that exist, and do not need a cycle.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/DuplicateIds:
+  Description: Do not repeat job ids or step ids.
+  Enabled: true
+  VersionAdded: '0.1'
