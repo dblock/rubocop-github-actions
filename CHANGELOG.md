@@ -2,6 +2,7 @@
 
 ## 0.1.1 (Next)
 
+- [#21](https://github.com/dblock/rubocop-github-actions/pull/21): Post the Danger comment on stacked pull requests - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.0 (2026/12/14)

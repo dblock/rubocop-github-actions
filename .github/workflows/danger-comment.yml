@@ -19,3 +19,5 @@ jobs:
     uses: danger/danger-pr-comment/.github/workflows/danger-comment.yml@645e89bcc7be89ee7e8362166110b05cbced8e59 # v0.3.0
     with:
       comment-empty: false
+      # Stacked pull requests have another pull request branch as their base, so allow any base in this repository.
+      base-branch: '*'
