@@ -60,12 +60,26 @@ module RuboCop
         sequence.children.select { |step| mapping?(step) }
       end
 
+      # The step mappings of every job.
+      def all_steps
+        jobs.flat_map { |job| steps(job.value) }
+      end
+
+      # The scalar nodes of every `run` step key, which hold shell scripts.
+      def run_scripts
+        all_steps.filter_map { |step| scalar_node(value(step, 'run')) }
+      end
+
       def mapping?(node)
         node.is_a?(Psych::Nodes::Mapping)
       end
 
       def sequence?(node)
         node.is_a?(Psych::Nodes::Sequence)
+      end
+
+      def scalar_node(node)
+        node if node.is_a?(Psych::Nodes::Scalar)
       end
 
       def scalar_text(node)

@@ -8,7 +8,8 @@ RSpec.describe 'default configuration' do
     enabled = cops.select { |_, settings| settings['Enabled'] }.keys
     expect(enabled).to contain_exactly(
       'GitHubActions/ExplicitPermissions', 'GitHubActions/JobTimeout', 'GitHubActions/Concurrency',
-      'GitHubActions/PinnedActions', 'GitHubActions/RubyVersionQuoted'
+      'GitHubActions/PinnedActions', 'GitHubActions/RubyVersionQuoted', 'GitHubActions/DeprecatedCommands',
+      'GitHubActions/ScriptInjection', 'GitHubActions/IfExpression'
     )
   end
 

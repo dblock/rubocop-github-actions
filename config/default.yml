@@ -92,3 +92,18 @@ GitHubActions/RubyBundleExec:
     - rake
     - rspec
     - rubocop
+
+GitHubActions/DeprecatedCommands:
+  Description: Do not use the disabled workflow commands such as set-output.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/ScriptInjection:
+  Description: Do not insert text an outsider controls into a script.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/IfExpression:
+  Description: Do not mix text with an expression in an if condition.
+  Enabled: true
+  VersionAdded: '0.1'

@@ -71,4 +71,10 @@ RSpec.describe RuboCop::GitHubActions::Document do
     doc = document("? [a, b]\n: c\njobs:\n  x: {}\n")
     expect(doc.entries(doc.root).first.name).to be_nil
   end
+
+  it 'lists the steps of every job and the run scripts as scalars' do
+    doc = document("on: push\njobs:\n  a:\n    steps:\n      - run: one\n      - uses: x/y@v1\n      - run: [two]\n  b:\n    steps:\n      - run: three\n")
+    expect(doc.all_steps.size).to eq(4)
+    expect(doc.run_scripts.map(&:value)).to eq(%w[one three])
+  end
 end
