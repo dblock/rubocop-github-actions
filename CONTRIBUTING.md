@@ -20,6 +20,16 @@ CI runs in separate `Test`, `Lint`, and `Package` workflows on Ruby 3.3 and 4.0,
 
 Keep specs in `spec/` next to the code they cover, with fixture workflows under `spec/fixtures/`. Cover offenses, clean files, exact line and column positions, configuration options, and error cases. Exercise the real RuboCop CLI in a subprocess when changing plugin loading or file selection. Use `example.com` addresses in fixtures.
 
+## Artwork
+
+Do not edit `assets/logo.svg` by hand, and leave the upstream `assets/rubocop-logo.svg` unchanged, with the notice in `assets/RUBOCOP-LICENSE`. Change the composition in `tasks/logo.rb`. With `rsvg-convert` installed, regenerate the SVG and the 512 pixel PNG from the repository root:
+
+```sh
+bundle exec rake logo
+```
+
+Check the full-size PNG and the README rendering at 107 pixels for clipping and legibility. The composition and attribution are in [DESIGN.md](DESIGN.md#artwork).
+
 ## Pull Requests
 
 - Branch from the intended base as `<username>/<topic>`, and use a worktree only for work that runs in parallel with other work in the same checkout.

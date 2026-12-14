@@ -20,7 +20,7 @@ Gem::Specification.new do |spec|
     'rubygems_mfa_required' => 'true',
     'default_lint_roller_plugin' => 'RuboCop::GitHubActions::Plugin'
   }
-  spec.files = Dir['lib/**/*.rb', 'config/**/*.yml', 'docs/**/*.md'] +
+  spec.files = Dir['lib/**/*.rb', 'config/**/*.yml', 'docs/**/*.md', 'assets/**/*'] +
                %w[README.md CHANGELOG.md CONTRIBUTING.md DESIGN.md RELEASING.md LICENSE.txt]
   spec.require_paths = ['lib']
   spec.add_dependency 'lint_roller', '~> 1.1'

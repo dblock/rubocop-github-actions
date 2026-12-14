@@ -27,3 +27,9 @@ The plugin follows the structure of `rubocop-prose`. A `lint_roller` plugin regi
 - `TargetFinder` also discovers matching files, which RuboCop skips because they are hidden and not Ruby.
 - `Runner#get_processed_source` builds a `ProcessedSource` for them with `github_actions: true`.
 - `ProcessedSource` keeps the YAML text as the buffer, with an empty Ruby syntax tree. It reports `valid_syntax?` as false, so RuboCop runs only the cops that opt in through `on_other_file`, and none of the Ruby cops. It also supplies comments that hold `rubocop:` directives, and line tokens, so that RuboCop can tell a directive on its own line from one after code. As a result, `# rubocop:disable` and `# rubocop:enable` work in YAML. A `#` inside a quoted string is not a comment, and directives are matched only after whitespace.
+
+## Artwork
+
+The logo pairs the RuboCop helmet with a gear that holds a play button, the symbol of a workflow, in the way rubocop-prose pairs the helmet with a scroll. It keeps both silhouettes legible at the README's 107 pixel display size, and its opaque white background keeps contrast on dark pages.
+
+`assets/rubocop-logo.svg` is copied unchanged from [the official website's SVG at a pinned commit](https://github.com/rubocop/rubocop.org/blob/e48d295d87264ea7dbfa0c6df7c7c4b56670979d/src/images/favicon.svg), and the upstream MIT copyright and permission notice is in [assets/RUBOCOP-LICENSE](assets/RUBOCOP-LICENSE). The gear and the play button are drawn for this project, are not GitHub's logo, and use this repository's [MIT license](LICENSE.txt). `tasks/logo.rb` generates `assets/logo.svg` from the helmet file and renders `assets/logo.png`, so all artwork sources, rendered images, and the notice are packaged together.

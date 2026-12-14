@@ -20,6 +20,7 @@ This gem is a RuboCop plugin with policy and style cops for GitHub Actions workf
 - Policies tied to a house style are disabled by default, and the Ruby cops are disabled by default.
 - Do not add autocorrection unless the rewrite is always safe.
 - Do not add a dependency for something Psych or RuboCop already provides.
+- Keep `assets/rubocop-logo.svg` and its license notice unchanged, and regenerate `assets/logo.svg` and `assets/logo.png` with `bundle exec rake logo`, not by hand.
 
 ## Validation
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">rubocop-github-actions logo</title>
+  <desc id="description">RuboCop's helmet beside a gear with a play button, the symbol of a workflow.</desc>
+  <rect width="512" height="512" fill="#fff"/>
+  <svg x="14" y="131" width="250" height="250" viewBox="-9.46 0 121.6 121.6">
+    <path fill="#151515" d="M99.67 51.58V47.7a7.75 7.75 0 0 0-7.73-7.73h-81.2a7.75 7.75 0 0 0-7.73 7.73v3.88A6.3 6.3 0 0 0 0 56.92v10.39a6.3 6.3 0 0 0 3.01 5.33v4.04a7.75 7.75 0 0 0 7.73 7.72h81.2a7.75 7.75 0 0 0 7.73-7.72v-4.04a6.3 6.3 0 0 0 3.01-5.33V56.92a6.3 6.3 0 0 0-3.01-5.34M51.34 0A43 43 0 0 0 8.7 37.5h85.28A43 43 0 0 0 51.34 0M38.65 95.73h25.38l2.6 3 3.89-3.37-4.13-4.78h-30.1l-4.14 4.78 3.9 3.37zm43.39-8.87v16.43a8.24 8.24 0 0 1-8.21 8.22h-4.47v-.02c-.98 0-1.85-.45-2.42-1.16h-.01l-5.35-6.83-.01.01a3.1 3.1 0 0 0-2.46-1.23l-.01-.01-.02.01H43.6l-.02-.01-.02.01a3.1 3.1 0 0 0-2.33 1.07l-.01-.01-5.47 6.99h-.01a3.1 3.1 0 0 1-2.42 1.16v.02h-4.47a8.25 8.25 0 0 1-8.22-8.22V86.86H10.59v16.48a18.3 18.3 0 0 0 18.26 18.26h44.98a18.3 18.3 0 0 0 18.26-18.26V86.86z"/>
+    <path fill="#eb1c23" d="M84.46 67.87H18.21a5.7 5.7 0 0 1-5.68-5.68 5.7 5.7 0 0 1 5.68-5.69h66.25a5.7 5.7 0 0 1 5.69 5.69 5.7 5.7 0 0 1-5.69 5.68"/>
+  </svg>
+  <circle cx="388" cy="256" r="62" fill="none" stroke="#17191c" stroke-width="22" stroke-dasharray="16.23 16.23" stroke-dashoffset="-8.12"/>
+    <circle cx="388" cy="256" r="56" fill="#17191c"/>
+    <circle cx="388" cy="256" r="40" fill="#fff"/>
+    <path d="M378 234 L408 256 L378 278 Z" fill="#eb1c23"/>
+</svg>
