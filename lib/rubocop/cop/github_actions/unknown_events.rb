@@ -15,15 +15,7 @@ module RuboCop
         private
 
         def investigate_workflow(document)
-          on = document.value(document.root, 'on')
-          nodes = if document.mapping?(on)
-                    document.entries(on).map(&:key)
-                  elsif document.sequence?(on)
-                    on.children
-                  else
-                    [on]
-                  end
-          nodes.each { |node| check(document, node) }
+          document.event_nodes.each { |node| check(document, node) }
         end
 
         def check(document, node)

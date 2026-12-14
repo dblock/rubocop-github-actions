@@ -83,4 +83,11 @@ RSpec.describe RuboCop::GitHubActions::Document do
     expect(doc.entries(doc.root)).to equal(doc.entries(doc.root))
     expect(doc.entries(doc.root)).to be_frozen
   end
+
+  it 'lists the events in on, as text, a list, or a mapping' do
+    expect(document("on: push\njobs:\n  a: {}\n").events).to eq(%w[push])
+    expect(document("on: [push, pull_request]\njobs:\n  a: {}\n").events).to eq(%w[push pull_request])
+    expect(document("on:\n  push:\n  ? [x]\n  : y\njobs:\n  a: {}\n").events).to eq(%w[push])
+    expect(document("jobs:\n  a: {}\n").events).to eq([])
+  end
 end
