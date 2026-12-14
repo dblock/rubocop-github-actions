@@ -6,4 +6,5 @@
 - [#4](https://github.com/dblock/rubocop-github-actions/pull/4): Add the opt-in `NameCapitalization`, `WorkflowFileName`, `MatrixEntry`, `PinnedActions`, `PreferCancelInProgress`, and `RequireRunStepShell` cops - [@dblock](https://github.com/dblock).
 - [#5](https://github.com/dblock/rubocop-github-actions/pull/5): Add the opt-in `RubyVersionQuoted`, `RubyBundlerCache`, and `RubyBundleExec` cops - [@dblock](https://github.com/dblock).
 - [#6](https://github.com/dblock/rubocop-github-actions/pull/6): Add release automation with ruby-gem-release and RubyGems Trusted Publishing - [@dblock](https://github.com/dblock).
+- [#7](https://github.com/dblock/rubocop-github-actions/pull/7): Add a logo that pairs the RuboCop helmet with a workflow gear - [@dblock](https://github.com/dblock).
 - Your contribution here.

@@ -3,6 +3,7 @@
 require 'bundler/gem_helper'
 require 'rspec/core/rake_task'
 require 'rubocop/rake_task'
+require_relative 'tasks/logo'
 require 'ruby-gem-release/changelog'
 require 'ruby-gem-release/workflow/ruby_gem'
 
@@ -21,5 +22,8 @@ RubyGemRelease::Workflow::RubyGem.new(
 ).install_tasks
 RSpec::Core::RakeTask.new(:spec)
 RuboCop::RakeTask.new
+
+desc 'Regenerate assets/logo.svg and assets/logo.png (needs rsvg-convert)'
+task(:logo) { Logo.new.write }
 
 task default: %i[spec rubocop]

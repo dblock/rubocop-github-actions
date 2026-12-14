@@ -19,9 +19,11 @@ md
 NameCapitalization
 namespace
 PinnedActions
+PNG
 PreferCancelInProgress
 Rakefile
 README
+README's
 rebase
 RequireRunStepShell
 RuboCop
@@ -33,6 +35,7 @@ ruleset
 SHA
 SHAs
 subprocess
+SVG
 txt
 whitespace
 WorkflowFileName

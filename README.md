@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="The RuboCop helmet beside a gear with a play button" width="107">
+
 # RuboCop GitHub Actions
 
 [![Test](https://github.com/dblock/rubocop-github-actions/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/rubocop-github-actions/actions/workflows/test.yml) [![Lint](https://github.com/dblock/rubocop-github-actions/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/rubocop-github-actions/actions/workflows/lint.yml) [![Package](https://github.com/dblock/rubocop-github-actions/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/rubocop-github-actions/actions/workflows/package.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/rubocop-github-actions/badge.svg?branch=master)](https://coveralls.io/github/dblock/rubocop-github-actions?branch=master)
