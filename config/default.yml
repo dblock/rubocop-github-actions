@@ -1,0 +1,19 @@
+GitHubActions:
+  Include:
+    - '**/.github/workflows/*.yml'
+    - '**/.github/workflows/*.yaml'
+
+GitHubActions/ExplicitPermissions:
+  Description: Require permissions on the workflow or on every job.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/JobTimeout:
+  Description: Require timeout-minutes on every job.
+  Enabled: true
+  VersionAdded: '0.1'
+
+GitHubActions/Concurrency:
+  Description: Require a concurrency group on the workflow.
+  Enabled: true
+  VersionAdded: '0.1'

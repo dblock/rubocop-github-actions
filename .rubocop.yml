@@ -3,6 +3,7 @@ inherit_mode:
     - Exclude
 
 plugins:
+  - rubocop-github-actions
   - rubocop-md
   - rubocop-prose
   - rubocop-rake
@@ -53,3 +54,17 @@ RSpec/DescribeClass:
 RSpec/SpecFilePathFormat:
   CustomTransform:
     GitHubActions: github_actions
+
+RSpec/ExampleLength:
+  Enabled: false
+
+RSpec/MultipleExpectations:
+  Enabled: false
+
+Metrics/AbcSize:
+  Exclude:
+    - spec/**/*
+
+Metrics/MethodLength:
+  Exclude:
+    - spec/**/*
