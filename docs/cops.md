@@ -166,7 +166,7 @@ defaults:
 
 ## GitHubActions/RubyVersionQuoted
 
-Enabled by default. Requires Ruby versions to be quoted, because YAML reads an unquoted `3.10` as the number 3.1 and `4.0` as 4. It checks the values of the keys in `Keys`, `ruby` and `ruby-version` by default, wherever they appear, including matrix entries and lists. Versions such as `3.3.1` and `head` are already strings and are accepted.
+Enabled by default. Requires Ruby versions to be quoted, because YAML reads an unquoted `3.10` as the number 3.1 and `4.0` as 4, which installs the wrong Ruby. It checks the values of the keys in `Keys`, `ruby` and `ruby-version` by default, wherever they appear, including matrix entries and lists. Versions such as `3.3.1` and `head` are already strings and are accepted. With the default `EnforcedStyle: float`, plain decimal numbers such as `3.3` are reported, and integers such as `4` are accepted. With `EnforcedStyle: all`, every plain number is reported, so that every version is quoted.
 
 ```yaml
 # bad
