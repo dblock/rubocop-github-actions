@@ -3,6 +3,9 @@
 ## 0.1.1 (Next)
 
 - [#21](https://github.com/dblock/rubocop-github-actions/pull/21): Post the Danger comment on stacked pull requests - [@dblock](https://github.com/dblock).
+- [#23](https://github.com/dblock/rubocop-github-actions/pull/23): Pin ruby-gem-release to the version of the release workflow, and have Dependabot update both in one pull request - [@dblock](https://github.com/dblock).
+- [#23](https://github.com/dblock/rubocop-github-actions/pull/23): Update danger-pr-comment to 0.4.0 - [@dblock](https://github.com/dblock).
+- [#23](https://github.com/dblock/rubocop-github-actions/pull/23): Upgrade ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.0 (2026/12/14)

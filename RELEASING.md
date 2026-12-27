@@ -1,12 +1,12 @@
 # Releasing
 
-These instructions do not authorize publication. Publishing, tags, GitHub releases, environment changes, and RubyGems trusted-publisher setup each need explicit maintainer authorization. Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) through the manually dispatched `release.yml` workflow, with RubyGems Trusted Publishing and no stored API key.
+These instructions do not authorize publication. Publishing, tags, GitHub releases, environment changes, and RubyGems trusted-publisher setup each need explicit maintainer authorization. Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) through the manually dispatched `release.yml` workflow, with RubyGems Trusted Publishing and no stored API key. The `ruby-gem-release` gem in the [Gemfile](Gemfile) and the reusable workflow in `release.yml` must be on the same version, so the gem is pinned exactly, and Dependabot updates them together in one pull request.
 
 ## One-Time Setup
 
 1. Create the `release` environment: `gh api --method PUT repos/dblock/rubocop-github-actions/environments/release`. Restrict it to the default branch. It needs no required reviewers unless the maintainers want approval before each release.
 2. On RubyGems, open the [pending trusted publishers page](https://rubygems.org/profile/oidc/pending_trusted_publishers) and create a trusted publisher for `rubocop-github-actions` with the repository `dblock/rubocop-github-actions`, the workflow `release.yml`, and the environment `release`. Set the workflow repository fields to `dblock` and `ruby-gem-release`, which trusts the reusable workflow.
-3. Check the setup with a dry run: `gh workflow run release.yml -f dry-run=true`. It checks prerequisites and edits, pushes, and publishes nothing.
+3. Check the setup with a dry run: `gh workflow run release.yml -f dry-run=true`. It checks the prerequisites, then prepares, tests and builds the release, without pushing or publishing anything. A dry run fails if the changelog has no notes to release.
 
 The default branch ruleset blocks force pushes and deletion for everyone, with no bypass actors. It has no pull request requirement, so the workflow's token can push the release commit, the tag, and the next development commit directly to `master`. That also means every writer can push directly. Ordinary development still goes through pull requests.
 
